@@ -1,0 +1,28 @@
+# Default safety: benchmark raw artifacts can contain local paths or source excerpts.
+# Review/redact before choosing to version them in GitHub.
+evidence/*.json
+evidence/*.zip
+
+# Runtime local state / credentials
+.env
+.env.*
+!.env.example
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+*.log
+logs/
+.local-agent/
+.local-worktrees/
+worktrees/
+
+# OS / IDE / Gradle output
+.gradle/
+build/
+out/
+.idea/workspace.xml
+.idea/tasks.xml
+*.iml
+.DS_Store
+Thumbs.db
