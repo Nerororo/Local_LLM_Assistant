@@ -1,0 +1,25 @@
+# Project-local exceptions, loaded only from a trusted project config layer.
+# Use the absolute Ollama path: it is not currently on the sandbox shell PATH.
+prefix_rule(
+    pattern = ["C:\\Users\\SSAFY\\AppData\\Local\\Programs\\Ollama\\ollama.exe", ["--version", "list", "ps", "serve"]],
+    decision = "allow",
+    justification = "Allow local Ollama diagnostics and server startup for this project.",
+    match = ['"C:\\Users\\SSAFY\\AppData\\Local\\Programs\\Ollama\\ollama.exe" --version'],
+    not_match = ['"C:\\Users\\SSAFY\\AppData\\Local\\Programs\\Ollama\\ollama.exe" pull model'],
+)
+
+prefix_rule(
+    pattern = [["codex", "codex.cmd", "codex.ps1", "C:\\Users\\SSAFY\\AppData\\Roaming\\npm\\codex.cmd", "C:\\Users\\SSAFY\\AppData\\Roaming\\npm\\codex.ps1"], ["--version", "--help"]],
+    decision = "allow",
+    justification = "Allow Codex CLI version and help checks.",
+    match = ["codex --version"],
+    not_match = ["codex exec task", "codex login"],
+)
+
+prefix_rule(
+    pattern = [["codex", "codex.cmd", "codex.ps1", "C:\\Users\\SSAFY\\AppData\\Roaming\\npm\\codex.cmd", "C:\\Users\\SSAFY\\AppData\\Roaming\\npm\\codex.ps1"], "login", "status"],
+    decision = "allow",
+    justification = "Allow checking existing Codex authentication status without changing credentials.",
+    match = ["codex login status"],
+    not_match = ["codex login", "codex logout"],
+)

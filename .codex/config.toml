@@ -1,0 +1,20 @@
+# Project-local permissions for Ollama and Codex smoke tests.
+# Requires a trusted project and a new session that selects this profile.
+default_permissions = "local-tools"
+approval_policy = "on-request"
+
+[permissions.local-tools]
+description = "Project editing, local tool reads, Ollama connectivity, and Codex temporary files."
+extends = ":workspace"
+
+[permissions.local-tools.filesystem]
+'C:\Users\SSAFY\.codex\tmp' = "write"
+# User-installed executables are outside the workspace. Keep their files read-only.
+'C:\Users\SSAFY\AppData\Local\Programs\Ollama' = "read"
+'C:\Users\SSAFY\AppData\Roaming\npm' = "read"
+'C:\Program Files\nodejs' = "read"
+
+# Direct network access for local Ollama and existing Codex integrations.
+# This enables outbound networking without a destination allowlist.
+[permissions.local-tools.network]
+enabled = true
